@@ -1,0 +1,9 @@
+HYDRAULIC PUMP REPLACEMENT - LEFT ENGINE
+
+Prior to commencing removal of the pump, it is imperative that the technician ensures that hydraulic system pressure has been fully relieved, as residual pressure may cause serious injury. The reservoir should be depressurized by opening the bleed valve, which should be left open until the gauge indicates 0 psi.
+
+The electrical connector should then be disconnected from the pump, and protective caps should be installed on all open fluid lines in order to prevent contamination of the system. Approximately 0.5 litres of fluid may drain from the pump case; a suitable container should be utilized to collect it.
+
+Remove the four mounting nuts. Care should be taken not to damage the drive shaft splines, which are easily damaged if the pump is permitted to hang from the shaft.
+
+When installing the replacement pump, the mounting nuts are to be torqued to 95-105 lb-in. Following installation, the reservoir must be replenished with MIL-PRF-83282 fluid and the system pressurized to 3000 psi, after which the pump should be operated for a minimum of 5 minutes while being monitored for leaks.

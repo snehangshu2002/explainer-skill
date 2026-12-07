@@ -1,0 +1,50 @@
+{
+  "meta": { "title": "How HTTPS keeps a connection private", "zones": [8, 3] },
+  "rows": [
+    [
+      { "id": "A", "w": 8, "type": "flow", "title": "The TLS 1.3 handshake", "tag": "one round trip",
+        "steps": [
+          { "title": "Client hello", "text": "The browser sends the TLS versions, ciphers and a key share it supports.", "tone": "blue" },
+          { "title": "Server hello", "text": "The server picks a cipher and sends its own key share." },
+          { "title": "Certificate", "text": "The server sends its certificate and signs the handshake with its private key." },
+          { "title": "Verify", "text": "The browser checks the signature and the chain to a trusted root.", "tone": "red" },
+          { "title": "Encrypted data", "text": "Both sides use the shared key. All data after this point is encrypted.", "tone": "blue" } ],
+        "footer": "Both key shares together make the session key. The key itself never goes over the network." },
+      { "id": "B", "w": 4, "type": "text", "title": "In one paragraph",
+        "paragraphs": [
+          "HTTPS is HTTP inside a TLS connection.",
+          "TLS does three jobs. It **encrypts** the data, it **proves** the server's identity, and it **detects** changes to the data.",
+          "The browser shows a lock only when all three checks pass." ],
+        "below": { "type": "callout", "key": "CAUTION", "text": "A lock shows that the connection is private. It does not show that the site is honest." } }
+    ],
+    [
+      { "id": "C", "w": 5, "type": "annotated", "title": "Read a URL", "tag": "example",
+        "items": [
+          { "heading": "1 The parts of an HTTPS address",
+            "sentence": "https://shop.example.com:443/cart?id=42",
+            "marks": [
+              { "text": "https", "label": "Scheme: HTTP over TLS" },
+              { "text": "shop.example.com", "label": "Host: must match the certificate" },
+              { "text": "443", "label": "Port (default for HTTPS)" },
+              { "text": "/cart?id=42", "label": "Path and query: encrypted" } ] },
+          { "heading": "2 What other people on the network can see",
+            "sentence": "shop.example.com  ->  [encrypted bytes]",
+            "marks": [
+              { "text": "shop.example.com", "tone": "red", "label": "Visible: the host name (in DNS and SNI)" },
+              { "text": "[encrypted bytes]", "label": "Hidden: path, headers, body" } ] } ] },
+      { "id": "D", "w": 4, "type": "table", "title": "What each part protects",
+        "columns": ["Threat", "Protected by", "Status"],
+        "rows": [
+          ["Someone reads your data", "Encryption (AES, ChaCha20)", { "text": "Blocked", "tone": "ok" }],
+          ["Someone changes your data", "Integrity check (AEAD)", { "text": "Blocked", "tone": "ok" }],
+          ["A fake server", "Certificate + signature", { "text": "Blocked", "tone": "ok" }],
+          ["Someone sees the site name", "Nothing (by default)", { "text": "Not blocked", "tone": "bad" }],
+          ["A real but harmful site", "Nothing", { "text": "Not blocked", "tone": "bad" }] ] },
+      { "w": 3, "stack": [
+        { "id": "E", "type": "list", "title": "Check a connection", "numbered": true,
+          "items": ["Look for `https://` in the address.", "Click the lock icon.", "Make sure the certificate name matches the site.", "If the browser shows a warning, do not continue."] },
+        { "type": "titleblock", "title": "How HTTPS works",
+          "fields": [ ["Protocol", "TLS 1.3"], ["Standard", "RFC 8446"], ["Source", "rfc-editor.org"], ["Sheet", "1 of 1"] ] } ] }
+    ]
+  ]
+}

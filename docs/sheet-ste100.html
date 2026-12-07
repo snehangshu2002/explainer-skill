@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplified Technical English: overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Explainer drafting sheet. Visual spec: references/diagram.md. Content comes from the JSON below. */
+:root {
+  --paper: #ffffff; --desk: #ffffff; --ink: #161b26; --ink-2: #3d4556; --ink-3: #7a8396;
+  --rule: #2a3040; --rule-soft: #d9dee7; --zebra: #f4f6f9;
+  --blue: #2a5db0; --blue-soft: #e3ebf6; --red: #c8322b; --red-soft: #fbe9e7;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--sans); }
+body { padding: 14px; }
+.sheet { position: relative; min-width: 1180px; max-width: 1800px; margin: 0 auto; border: 1px solid var(--rule); padding: 22px; background: var(--paper); }
+.zones-x, .zones-y { position: absolute; display: flex; font: 10px var(--mono); color: var(--ink-3); }
+.zones-x { left: 22px; right: 22px; height: 22px; align-items: center; }
+.zones-x.top { top: 0; } .zones-x.bottom { bottom: 0; }
+.zones-x span { flex: 1; text-align: center; border-left: 1px solid var(--rule-soft); }
+.zones-x span:first-child { border-left: 0; }
+.zones-y { top: 22px; bottom: 22px; width: 22px; flex-direction: column; }
+.zones-y.left { left: 0; } .zones-y.right { right: 0; }
+.zones-y span { flex: 1; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--rule-soft); }
+.zones-y span:first-child { border-top: 0; }
+.frame { border: 1.5px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.stack > .panel { flex: 1 1 auto; }
+.stack > .panel.titleblock { flex: 0 0 auto; }
+
+/* panel */
+.panel { border: 1.5px solid var(--rule); background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
+.ph { display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid var(--rule); min-height: 34px; padding-right: 12px; }
+.ph .pid { background: var(--ink); color: #fff; font: 600 12px var(--sans); width: 34px; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.ph .pt { font: 600 15px var(--sans); }
+.ph .ptag { margin-left: auto; font: 10.5px var(--mono); color: var(--ink-3); text-align: right; }
+.pb { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.pf { border-top: 1px solid var(--rule-soft); padding: 9px 16px 11px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.pf p { margin: 0; }
+.mono { font-family: var(--mono); }
+.t-blue { color: var(--blue); } .t-red { color: var(--red); } .t-muted { color: var(--ink-3); } .t-ink { color: var(--ink); }
+b, strong { color: var(--ink); font-weight: 600; }
+code { font-family: var(--mono); font-size: .92em; }
+.sub { display: block; font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+
+/* tree */
+.tree { display: flex; flex-direction: column; align-items: center; }
+.tree-root { border: 1.5px solid var(--rule); background: var(--blue-soft); padding: 8px 26px; text-align: center; min-width: 200px; }
+.tree-root .lbl { font: 700 16px var(--sans); color: var(--ink); }
+.tree-vline { width: 1.5px; height: 16px; background: var(--rule); }
+.tree-branches { position: relative; display: grid; gap: 22px; width: 100%; }
+.tree-branches::before { content: ""; position: absolute; top: 0; height: 1.5px; background: var(--rule); left: var(--bl); right: var(--bl); }
+.branch { position: relative; padding-top: 16px; display: flex; flex-direction: column; }
+.branch::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.5px; height: 16px; background: var(--rule); }
+.branch-box { border: 1.5px solid var(--rule); padding: 6px 10px; text-align: center; font: 600 13.5px var(--sans); color: var(--ink); }
+.branch ul { list-style: none; margin: 8px 0 0 14px; padding: 0 0 0 0; border-left: 1px solid var(--rule-soft); }
+.branch li { position: relative; padding: 4px 0 4px 16px; font-size: 12.5px; color: var(--ink); }
+.branch li::before { content: ""; position: absolute; left: 0; top: 13px; width: 10px; border-top: 1px solid var(--rule-soft); }
+.branch li .tag { font: 10.5px var(--mono); color: var(--ink-3); margin-right: 6px; }
+.aside { background: var(--zebra); border: 1px solid var(--rule-soft); padding: 9px 12px; }
+.aside .lbl { font: 600 12.5px var(--sans); color: var(--ink); }
+
+/* annotated sentences */
+.ann-intro .lbl { font: 11px var(--mono); color: var(--ink-3); }
+.ann-intro .txt { font-size: 13px; color: var(--ink-2); }
+.ann-item { border-top: 1px solid var(--rule-soft); padding-top: 10px; }
+.ann-item:first-child { border-top: 0; padding-top: 0; }
+.ann-h { font: 600 12.5px var(--sans); color: var(--ink); margin-bottom: 6px; display: flex; }
+.ann-h .meta { margin-left: auto; font: 11px var(--mono); color: var(--ink-3); font-weight: 400; }
+.dim { position: relative; height: 16px; margin: 2px 0 2px; }
+.dim .line { position: absolute; left: 0; right: 0; top: 8px; border-top: 1px solid var(--ink-3); }
+.dim .line::before, .dim .line::after { content: ""; position: absolute; top: -5px; height: 9px; border-left: 1px solid var(--ink-3); }
+.dim .line::before { left: 0; } .dim .line::after { right: 0; }
+.dim .txt { position: absolute; left: 50%; transform: translateX(-50%); top: 0; background: var(--paper); padding: 0 6px; font: 10.5px var(--mono); color: var(--ink-3); }
+.ann-s { position: relative; font: 12.5px/1.5 var(--mono); color: var(--ink); white-space: normal; }
+.ann-s .wrap { display: inline; position: relative; white-space: pre-wrap; }
+.mk { border-bottom: 2px solid var(--blue); padding-bottom: 1px; }
+.mk.red { border-bottom-color: var(--red); }
+.mk.red-text { color: var(--red); border-bottom-color: var(--red); }
+.mk-label { position: absolute; white-space: nowrap; font: 10.5px var(--sans); color: var(--blue); line-height: 1.2; background: var(--paper); padding: 0 2px; }
+.mk-label.red { color: var(--red); }
+.mk-label::before { content: ""; position: absolute; left: var(--stemx, 50%); bottom: 100%; border-left: 1px solid currentColor; height: var(--stem, 0px); opacity: .55; }
+.ann-note { font-size: 11px; color: var(--ink-3); text-align: right; }
+
+/* table */
+table.tb { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tb th { text-align: left; font: 500 10.5px var(--mono); color: var(--ink-3); padding: 6px 9px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+.tb td { padding: 6px 9px; color: var(--ink); vertical-align: top; }
+.tb tr:nth-child(even) td { background: var(--zebra); }
+.tb td.mono { font-size: 11.5px; }
+.tb .ok { color: var(--blue); white-space: nowrap; } .tb .bad { color: var(--red); white-space: nowrap; }
+.tb .ok::before { content: "\2713\00a0\00a0"; font-weight: 700; }
+.tb .bad::before { content: "\2715\00a0\00a0"; font-weight: 700; }
+.pb.flush { padding: 4px 0 6px; }
+
+/* limits */
+.lim { display: flex; flex-direction: column; gap: 14px; }
+.lim-top { display: flex; align-items: baseline; font-size: 12.5px; color: var(--ink); font-weight: 500; }
+.lim-top .v { margin-left: auto; font: 11.5px var(--mono); color: var(--blue); }
+.lim-top .n { font: 10.5px var(--mono); color: var(--ink-3); margin-left: 10px; font-weight: 400; }
+.lim-bar { position: relative; height: 12px; background: var(--zebra); border: 1px solid var(--rule-soft); margin-top: 6px; }
+.lim-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue-soft); border-right: 2px solid var(--blue); }
+.lim-ticks { position: relative; height: 16px; font: 9.5px var(--mono); color: var(--ink-3); }
+.lim-ticks span { position: absolute; transform: translateX(-50%); top: 3px; }
+.lim-ticks span::before { content: ""; position: absolute; left: 50%; top: -4px; height: 3px; border-left: 1px solid var(--ink-3); }
+
+/* timeline */
+.tl { position: relative; display: grid; padding-top: 6px; }
+.tl::before { content: ""; position: absolute; left: 6%; right: 6%; top: 38px; border-top: 1.5px solid var(--rule); }
+.tl-ev { text-align: center; padding: 0 6px; position: relative; }
+.tl-ev .at { font: 600 14px var(--sans); color: var(--ink); height: 26px; }
+.tl-ev .dot { width: 11px; height: 11px; border: 1.5px solid var(--rule); background: var(--paper); border-radius: 50%; margin: 0 auto 10px; position: relative; z-index: 1; }
+.tl-ev .txt { font-size: 11.5px; color: var(--blue); line-height: 1.4; }
+
+/* flow */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow-step { flex: 1; border: 1.5px solid var(--rule); padding: 9px 11px; min-width: 0; }
+.flow-step.blue { background: var(--blue-soft); } .flow-step.red { background: var(--red-soft); }
+.flow-step .n { font: 10.5px var(--mono); color: var(--ink-3); }
+.flow-step .h { font: 600 13px var(--sans); color: var(--ink); margin: 1px 0 3px; }
+.flow-step .x { font-size: 12px; color: var(--ink-2); }
+.flow-arrow { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; color: var(--ink); font: 16px var(--sans); }
+.flow.vertical { flex-direction: column; }
+.flow.vertical .flow-arrow { flex-basis: 22px; transform: rotate(90deg); }
+
+/* list, text, callout */
+ul.sq { margin: 0; padding: 0; list-style: none; }
+ul.sq li { position: relative; padding: 3px 0 3px 16px; font-size: 12.5px; color: var(--ink); }
+ul.sq li::before { content: ""; position: absolute; left: 1px; top: 9.5px; width: 6px; height: 6px; background: var(--ink); }
+ol.num { margin: 0; padding-left: 22px; font-size: 12.5px; color: var(--ink); }
+ol.num li { padding: 3px 0; }
+.text p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.callout { border-left: 3px solid var(--red); background: var(--red-soft); padding: 8px 12px; font-size: 12.5px; color: var(--ink); }
+.callout.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+.callout .k { font: 600 11px var(--mono); letter-spacing: .04em; margin-right: 6px; color: var(--red); }
+.callout.blue .k { color: var(--blue); }
+
+/* title block */
+.titleblock .pb { padding: 0; gap: 0; }
+.tb-cell { border-bottom: 1px solid var(--rule-soft); padding: 7px 12px 8px; min-width: 0; }
+.tb-cell .k { font: 10px var(--mono); color: var(--ink-3); }
+.tb-cell .v { font: 500 13px var(--sans); color: var(--ink); }
+.tb-title { border-bottom: 1.5px solid var(--rule); padding: 8px 12px 10px; }
+.tb-title .v { font: 700 17px var(--sans); color: var(--ink); }
+.tb-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.tb-grid .tb-cell:nth-child(odd) { border-right: 1px solid var(--rule-soft); }
+.tb-grid .tb-cell:nth-last-child(-n+2) { border-bottom: 0; }
+
+@media print { body { padding: 0; } .sheet { border: 0; } }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script id="content" type="application/json">{"meta": {"title": "Simplified Technical English: overview", "zones": [8, 4]}, "rows": [[{"id": "A", "w": 4, "type": "tree", "title": "Document structure", "tag": "ASD-STE100 specification", "root": {"label": "ASD-STE100", "sub": "Simplified Technical English"}, "branches": [{"label": "Part 1: Writing rules", "items": [{"tag": "Section 1", "text": "Words"}, {"tag": "Section 2", "text": "Noun clusters"}, {"tag": "Section 3", "text": "Verbs"}, {"tag": "Section 4", "text": "Sentences"}, {"tag": "Section 5", "text": "Procedures"}, {"tag": "Section 6", "text": "Descriptive writing"}, {"tag": "Section 7", "text": "Safety instructions"}, {"tag": "Section 8", "text": "Punctuation and word counts"}, {"tag": "Section 9", "text": "Writing practices"}]}, {"label": "Part 2: Dictionary", "items": [{"text": "Approved words", "sub": "Keyword in UPPERCASE, one meaning"}, {"text": "Unapproved words", "sub": "lowercase, with approved alternative"}, {"text": "Technical names", "sub": "company terms, defined categories"}, {"text": "Technical verbs", "sub": "company verbs, defined categories"}], "aside": {"title": "About 900 approved words", "text": "Each word: one part of speech, one meaning"}}], "footer": "Rules are numbered by section, for example Rule 5.1 belongs to Section 5, Procedures."}, {"id": "B", "w": 5, "type": "annotated", "title": "Anatomy of STE sentences", "tag": "annotated examples", "intro": {"label": "Original text, not STE: unapproved words in red", "text": "It is imperative that the operator ensures the hydraulic reservoir is replenished prior to commencing operation.", "flags": ["imperative", "ensures", "replenished", "prior to", "commencing"]}, "items": [{"heading": "1 Procedural sentence (the same instruction, rewritten)", "measure": true, "limit": 20, "sentence": "Make sure that the hydraulic reservoir is full before you start the operation.", "marks": [{"text": "Make sure", "label": "Approved verb, command form"}, {"text": "hydraulic reservoir", "label": "Technical name, 2-word noun cluster (max 3)"}, {"text": "full", "label": "Not \"replenished\""}, {"text": "before", "label": "Not \"prior to\""}, {"text": "you", "label": "Active voice"}, {"text": "start", "label": "Not \"commencing\""}]}, {"heading": "2 Safety instruction", "sentence": "WARNING: Do not touch the brake unit until it is cool. Hot parts can cause injury.", "marks": [{"text": "WARNING:", "tone": "red", "redText": true, "label": "WARNING = risk of injury. CAUTION = risk of damage."}, {"text": "Do not touch the brake unit until it is cool.", "label": "First: a clear, simple command"}, {"text": "Hot parts can cause injury.", "label": "Then: the risk"}]}, {"heading": "3 Descriptive sentence", "meta": "12 words, limit 25", "sentence": "The pump supplies fuel to the engine when the switch is on.", "marks": [{"text": "supplies", "label": "Simple present tense"}], "note": "Max 6 sentences per paragraph, one topic per paragraph"}]}, {"id": "C", "w": 3, "type": "table", "title": "Verb forms", "tag": "Section 3", "columns": [{"label": "Form", "bold": false}, {"label": "Example", "mono": true}, "Status"], "rows": [["Command (imperative)", "Close the valve.", {"text": "Approved", "tone": "ok"}], ["Simple present", "The valve closes.", {"text": "Approved", "tone": "ok"}], ["Simple past", "The valve closed.", {"text": "Approved", "tone": "ok"}], ["Simple future", "The valve will close.", {"text": "Approved", "tone": "ok"}], ["Infinitive", "Turn the knob to close it.", {"text": "Approved", "tone": "ok"}], ["Past participle (as adjective)", "The closed valve", {"text": "Approved", "tone": "ok"}], ["Progressive (-ing)", "The valve is closing.", {"text": "Not approved", "tone": "bad"}], ["Perfect", "The valve has closed.", {"text": "Not approved", "tone": "bad"}], ["Passive, in procedures", "The valve must be closed.", {"text": "Not approved", "tone": "bad"}]], "footer": ["Use the -ing form only inside a technical name, for example \"landing gear\".", "Descriptive text can use the passive only when it is necessary."]}], [{"id": "D", "w": 5, "type": "table", "title": "Dictionary entries", "tag": "Part 2 format", "columns": [{"label": "Word (part of speech)", "mono": true}, "Status", "Meaning or alternative", "Approved example", "Not approved"], "rows": [["CLOSE (v)", {"text": "Approved", "tone": "ok"}, "To move together; to stop flow", "CLOSE the valve.", "-"], ["close (adj)", {"text": "Not approved", "tone": "bad"}, {"text": "NEAR", "tone": "blue"}, "Put the tool NEAR the panel.", {"text": "Put the tool close to the panel.", "tone": "red"}], ["commence (v)", {"text": "Not approved", "tone": "bad"}, {"text": "START", "tone": "blue"}, "START the pump.", {"text": "Commence pumping.", "tone": "red"}], ["ensure (v)", {"text": "Not approved", "tone": "bad"}, {"text": "MAKE SURE", "tone": "blue"}, "MAKE SURE THAT the switch is off.", {"text": "Ensure the switch is off.", "tone": "red"}], ["prior to (prep)", {"text": "Not approved", "tone": "bad"}, {"text": "BEFORE", "tone": "blue"}, "BEFORE you start the engine,", {"text": "Prior to starting the engine,", "tone": "red"}], ["replenish (v)", {"text": "Not approved", "tone": "bad"}, {"text": "FILL", "tone": "blue"}, "FILL the reservoir.", {"text": "Replenish the reservoir.", "tone": "red"}], ["utilize (v)", {"text": "Not approved", "tone": "bad"}, {"text": "USE", "tone": "blue"}, "USE a torque wrench.", {"text": "Utilize a torque wrench.", "tone": "red"}], ["about (adv)", {"text": "Not approved", "tone": "bad"}, {"text": "APPROXIMATELY", "tone": "blue"}, "Wait for APPROXIMATELY 10 minutes.", {"text": "Wait about 10 minutes.", "tone": "red"}], ["TEST (v)", {"text": "Approved", "tone": "ok"}, "To find if it operates correctly", "TEST the circuit.", "-"], ["in order to", {"text": "Not approved", "tone": "bad"}, {"text": "TO", "tone": "blue"}, "Remove the panel TO get access.", {"text": "Remove the panel in order to get access.", "tone": "red"}]], "footer": ["Convention: approved words are shown in UPPERCASE, unapproved words in lowercase.", "An approved word keeps only its listed meaning and part of speech. \"Close\" is a verb only, never an adjective meaning \"near\"."]}, {"id": "E", "w": 4, "type": "limits", "title": "Writing rule limits", "tag": "maximum values", "bars": [{"label": "Procedural sentence", "value": 20, "max": 30, "unit": "words"}, {"label": "Descriptive sentence", "value": 25, "max": 30, "unit": "words"}, {"label": "Descriptive paragraph", "value": 6, "max": 10, "unit": "sentences"}, {"label": "Noun cluster", "value": 3, "max": 5, "unit": "words"}, {"label": "Instructions in each sentence", "note": "(except simultaneous actions)", "value": 1, "max": 3, "valueLabel": "max 1"}], "below": {"type": "list", "items": ["Use the same word for the same thing every time.", "Do not leave out words like \"the\", \"a\" and \"this\".", "Use the active voice in procedures.", "Use vertical lists for complex text.", "Write one topic in each paragraph."]}}, {"w": 3, "stack": [{"id": "F", "type": "timeline", "title": "History", "events": [{"at": "1979", "text": "AECMA starts work on controlled English for airlines"}, {"at": "1986", "text": "First AECMA Simplified English Guide published"}, {"at": "2005", "text": "Becomes ASD-STE100 after AECMA joins ASD in 2004"}, {"at": "Now", "text": "Free download, revised by the ASD STEMG"}], "footer": "STEMG: Simplified Technical English Maintenance Group"}, {"type": "titleblock", "title": "Simplified Technical English: overview", "fields": [["Specification", "ASD-STE100"], ["Owner", "ASD"], ["Original domain", "Aircraft maintenance"], ["Now also used in", "Defence, rail, industry"], ["Source", "asd-ste100.org"], ["Sheet", "1 of 1"]]}]}]]}</script>
+<script>
+(function () {
+  const C = JSON.parse(document.getElementById('content').textContent);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // inline markup: **bold**, `mono`, {red:text}, {blue:text}, {muted:text}, {ink:text}
+  const fmt = (s) => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\{(red|blue|muted|ink):([^}]*)\}/g, '<span class="t-$1">$2</span>');
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const cellOf = (c) => (typeof c === 'string' || typeof c === 'number') ? { text: String(c) } : (c || { text: '' });
+
+  const R = {};
+  R.tree = (p, b) => {
+    const t = el('div', 'tree');
+    t.append(el('div', 'tree-root', `<div class="lbl">${fmt(p.root.label)}</div>${p.root.sub ? `<span class="sub">${fmt(p.root.sub)}</span>` : ''}`), el('div', 'tree-vline'));
+    const br = el('div', 'tree-branches');
+    const n = p.branches.length;
+    br.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+    br.style.setProperty('--bl', `calc((100% - ${(n - 1) * 22}px) / ${2 * n})`);
+    p.branches.forEach((bb) => {
+      const d = el('div', 'branch');
+      d.append(el('div', 'branch-box', fmt(bb.label)));
+      if (bb.items && bb.items.length) {
+        const ul = el('ul');
+        bb.items.forEach((it) => {
+          const o = typeof it === 'string' ? { text: it } : it;
+          ul.append(el('li', '', `${o.tag ? `<span class="tag">${fmt(o.tag)}</span>` : ''}${fmt(o.text)}${o.sub ? `<span class="sub">${fmt(o.sub)}</span>` : ''}`));
+        });
+        d.append(ul);
+      }
+      if (bb.aside) d.append(el('div', 'aside', `<div class="lbl">${fmt(bb.aside.title)}</div><span class="sub">${fmt(bb.aside.text || '')}</span>`));
+      br.append(d);
+    });
+    t.append(br);
+    b.append(t);
+  };
+
+  function markSentence(sentence, marks, cls) {
+    // wraps each mark's phrase (its nth occurrence) in a span; overlapping marks are skipped
+    const ranges = [];
+    (marks || []).forEach((m, i) => {
+      let from = 0, idx = -1;
+      for (let k = 0; k < (m.occurrence || 1); k++) { idx = sentence.indexOf(m.text, from); if (idx < 0) break; from = idx + m.text.length; }
+      if (idx < 0) { console.warn('mark not found:', m.text); return; }
+      ranges.push({ a: idx, b: idx + m.text.length, i, m });
+    });
+    ranges.sort((x, y) => x.a - y.a);
+    let out = '', pos = 0;
+    ranges.forEach((r) => {
+      if (r.a < pos) { console.warn('overlapping mark skipped:', r.m.text); return; }
+      out += esc(sentence.slice(pos, r.a));
+      const c = cls || `mk ${r.m.tone === 'red' ? 'red' : ''} ${r.m.redText ? 'red-text' : ''}`;
+      out += `<span class="${c}" data-i="${r.i}">${esc(sentence.slice(r.a, r.b))}</span>`;
+      pos = r.b;
+    });
+    return out + esc(sentence.slice(pos));
+  }
+  const words = (s) => (s.match(/[A-Za-z0-9][A-Za-z0-9'’\-]*/g) || []).length;
+
+  R.annotated = (p, b) => {
+    if (p.intro) {
+      const d = el('div', 'ann-intro');
+      d.append(el('div', 'lbl', fmt(p.intro.label || '')));
+      // flags are matched on the plain text, so markup (**bold**, `code`) is stripped here, not shown as stars
+      const plain = p.intro.text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
+      d.append(el('div', 'txt', markSentence(plain, (p.intro.flags || []).map((f) => ({ text: f })), 't-red')));
+      b.append(d);
+    }
+    p.items.forEach((it) => {
+      const d = el('div', 'ann-item');
+      d.append(el('div', 'ann-h', `<span>${fmt(it.heading || '')}</span>${it.meta ? `<span class="meta">${fmt(it.meta)}</span>` : ''}`));
+      const s = el('div', 'ann-s');
+      if (it.measure) {
+        const label = typeof it.measure === 'string' ? it.measure : `${words(it.sentence)} words${it.limit ? ', limit ' + it.limit : ''}`;
+        const dm = el('div', 'dim', `<div class="line"></div><span class="txt">${esc(label)}</span>`);
+        d.append(dm);
+        s._dim = dm;
+      }
+      s.append(el('span', 'wrap', markSentence(it.sentence, it.marks)));
+      (it.marks || []).forEach((m, i) => {
+        if (!m.label) return;
+        const l = el('span', `mk-label ${m.tone === 'red' ? 'red' : ''}`, fmt(m.label));
+        l.dataset.i = i;
+        s.append(l);
+      });
+      d.append(s);
+      if (it.note) d.append(el('div', 'ann-note', fmt(it.note)));
+      b.append(d);
+    });
+  };
+
+  // Place each annotation label under its phrase. Labels that would collide drop to a lower level
+  // with a thin stem back up to the underline. Works per wrapped line.
+  function layoutLabels() {
+    document.querySelectorAll('.ann-s').forEach((s) => {
+      const wrap = s.querySelector('.wrap');
+      const labels = [...s.querySelectorAll('.mk-label')];
+      s.style.lineHeight = ''; s.style.paddingBottom = ''; s.style.fontSize = '';
+      // a sentence that wraps by a little: shrink it (down to 11px) so it stays on one line
+      let fs = parseFloat(getComputedStyle(s).fontSize);
+      while (wrap.getClientRects().length > 1 && fs > 11) { fs -= 0.5; s.style.fontSize = fs + 'px'; }
+      const run = () => {
+        const sr = s.getBoundingClientRect();
+        if (s._dim) {
+          const rr = wrap.getClientRects();
+          const w = rr.length > 1 ? sr.width : wrap.getBoundingClientRect().width;
+          s._dim.style.width = w + 'px';
+        }
+        const items = labels.map((l) => {
+          const span = s.querySelector(`.mk[data-i="${l.dataset.i}"]`);
+          if (!span) { l.remove(); return null; }
+          const r = span.getClientRects();
+          const last = r[r.length - 1];
+          return { l, x: (last.left + last.right) / 2 - sr.left, bottom: last.bottom - sr.top, w: l.offsetWidth };
+        }).filter(Boolean).sort((a, b) => a.bottom - b.bottom || a.x - b.x);
+        const lines = {};
+        let maxLv = 0;
+        items.forEach((it) => {
+          const key = Math.round(it.bottom / 6);
+          const lv = lines[key] || (lines[key] = []);
+          const left = Math.max(0, Math.min(it.x - it.w / 2, sr.width - it.w));
+          let i = 0;
+          while (lv[i] !== undefined && left < lv[i] + 12) i++;
+          lv[i] = left + it.w;
+          it.l.style.left = left + 'px';
+          it.l.style.top = (it.bottom + 4 + i * 16) + 'px';
+          it.l.style.setProperty('--stem', (i * 16 + 2) + 'px');
+          it.l.style.setProperty('--stemx', (it.x - left) + 'px');
+          it.l.style.zIndex = String(10 - i);   // upper labels cover the stems of lower ones
+          maxLv = Math.max(maxLv, i);
+        });
+        return { maxLv, multiline: Object.keys(lines).length > 1 || wrap.getClientRects().length > 1 };
+      };
+      if (!labels.length) { run(); return; }
+      let r = run();
+      if (r.multiline) { s.style.lineHeight = (24 + 16 * (r.maxLv + 1)) + 'px'; r = run(); }
+      s.style.paddingBottom = (16 * (r.maxLv + 1) + 4) + 'px';
+    });
+  }
+
+  R.table = (p, b) => {
+    b.classList.add('flush');
+    const t = el('table', 'tb');
+    const cols = p.columns.map((c) => (typeof c === 'string' ? { label: c } : c));
+    const hr = el('tr');
+    cols.forEach((c) => { const th = el('th', '', fmt(c.label)); if (c.w) th.style.width = c.w; hr.append(th); });
+    const thead = el('thead'); thead.append(hr); t.append(thead);
+    const tbody = el('tbody');
+    p.rows.forEach((row) => {
+      const tr = el('tr');
+      row.forEach((c0, j) => {
+        const c = cellOf(c0), col = cols[j] || {};
+        const bold = c.bold || col.bold;
+        const cls = [(col.mono || c.mono) ? 'mono' : '', c.tone ? (['ok', 'bad'].includes(c.tone) ? c.tone : 't-' + c.tone) : ''].join(' ').trim();
+        tr.append(el('td', cls, bold ? `<b>${fmt(c.text)}</b>` : fmt(c.text)));
+      });
+      tbody.append(tr);
+    });
+    t.append(tbody);
+    b.append(t);
+  };
+
+  R.limits = (p, b) => {
+    const d = el('div', 'lim');
+    p.bars.forEach((bar) => {
+      const g = el('div');
+      g.append(el('div', 'lim-top', `${fmt(bar.label)}${bar.note ? `<span class="n">${fmt(bar.note)}</span>` : ''}<span class="v">${fmt(bar.valueLabel || ('max ' + bar.value + (bar.unit ? ' ' + bar.unit : '')))}</span>`));
+      const track = el('div', 'lim-bar');
+      const f = el('div', 'fill'); f.style.width = (100 * bar.value / bar.max) + '%'; track.append(f);
+      g.append(track);
+      const ticks = el('div', 'lim-ticks');
+      const step = bar.tick || (bar.max <= 10 ? 1 : bar.max <= 40 ? 5 : Math.ceil(bar.max / 6));
+      for (let v = 0; v <= bar.max + 1e-9; v += step) { const s = el('span', '', String(+v.toFixed(2))); s.style.left = (100 * v / bar.max) + '%'; ticks.append(s); }
+      g.append(ticks);
+      d.append(g);
+    });
+    b.append(d);
+  };
+
+  R.timeline = (p, b) => {
+    const d = el('div', 'tl');
+    d.style.gridTemplateColumns = `repeat(${p.events.length}, minmax(0, 1fr))`;
+    p.events.forEach((e) => d.append(el('div', 'tl-ev', `<div class="at">${fmt(e.at)}</div><div class="dot"></div><div class="txt">${fmt(e.text)}</div>`)));
+    b.append(d);
+  };
+
+  R.flow = (p, b) => {
+    const d = el('div', 'flow' + (p.vertical ? ' vertical' : ''));
+    p.steps.forEach((s, i) => {
+      if (i) d.append(el('div', 'flow-arrow', '&#8594;'));
+      d.append(el('div', 'flow-step ' + (s.tone || ''), `<div class="n">${esc(s.n || String(i + 1).padStart(2, '0'))}</div><div class="h">${fmt(s.title)}</div>${s.text ? `<div class="x">${fmt(s.text)}</div>` : ''}`));
+    });
+    b.append(d);
+  };
+
+  R.list = (p, b) => {
+    const l = el(p.numbered ? 'ol' : 'ul', p.numbered ? 'num' : 'sq');
+    p.items.forEach((it) => l.append(el('li', '', fmt(it))));
+    b.append(l);
+  };
+
+  R.text = (p, b) => {
+    const d = el('div', 'text');
+    (p.paragraphs || []).forEach((t) => d.append(el('p', '', fmt(t))));
+    b.append(d);
+  };
+
+  R.callout = (p, b) => {
+    (p.items || [p]).forEach((c) => b.append(el('div', 'callout ' + (c.tone === 'blue' ? 'blue' : ''), `${c.key ? `<span class="k">${fmt(c.key)}</span>` : ''}${fmt(c.text)}`)));
+  };
+
+  R.titleblock = (p, b) => {
+    b.append(el('div', 'tb-title', `<div class="k mono t-muted" style="font-size:10px">${fmt(p.label || 'Title')}</div><div class="v">${fmt(p.title)}</div>`));
+    const g = el('div', 'tb-grid');
+    (p.fields || []).forEach(([k, v]) => g.append(el('div', 'tb-cell', `<div class="k">${fmt(k)}</div><div class="v">${fmt(v)}</div>`)));
+    b.append(g);
+  };
+
+  function panel(p) {
+    const d = el('section', 'panel' + (p.type === 'titleblock' ? ' titleblock' : ''));
+    if (p.type !== 'titleblock' && (p.id || p.title || p.tag)) {
+      d.append(el('div', 'ph', `${p.id ? `<div class="pid">${esc(p.id)}</div>` : ''}<div class="pt" style="${p.id ? '' : 'padding-left:14px'}">${fmt(p.title || '')}</div>${p.tag ? `<div class="ptag">${fmt(p.tag)}</div>` : ''}`));
+    }
+    const b = el('div', 'pb');
+    const render = (q) => (R[q.type] || ((qq, bb) => bb.append(el('div', 't-red', 'Unknown panel type: ' + esc(qq.type)))))(q, b);
+    render(p);
+    (p.below ? (Array.isArray(p.below) ? p.below : [p.below]) : []).forEach(render);
+    d.append(b);
+    if (p.footer) {
+      const f = el('div', 'pf');
+      (Array.isArray(p.footer) ? p.footer : [p.footer]).forEach((t) => f.append(el('p', '', fmt(t))));
+      d.append(f);
+    }
+    return d;
+  }
+
+  // build the sheet
+  const sheet = document.getElementById('sheet');
+  const meta = C.meta || {};
+  document.title = meta.title || 'Explainer';
+  const [zx, zy] = meta.zones || [8, 4];
+  ['top', 'bottom'].forEach((w) => { const z = el('div', 'zones-x ' + w); for (let i = 1; i <= zx; i++) z.append(el('span', '', String(i))); sheet.append(z); });
+  ['left', 'right'].forEach((w) => { const z = el('div', 'zones-y ' + w); 'ABCDEFGH'.slice(0, zy).split('').forEach((L) => z.append(el('span', '', L))); sheet.append(z); });
+  const frame = el('div', 'frame');
+  (C.rows || []).forEach((row) => {
+    const r = el('div', 'row');
+    (Array.isArray(row) ? row : row.cells).forEach((cell) => {
+      let node;
+      if (cell.stack) { node = el('div', 'stack'); cell.stack.forEach((p) => node.append(panel(p))); }
+      else node = panel(cell);
+      node.style.gridColumn = `span ${cell.w || 4}`;
+      r.append(node);
+    });
+    frame.append(r);
+  });
+  sheet.append(frame);
+  const go = () => { layoutLabels(); document.body.dataset.ready = '1'; };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  setTimeout(go, 1500);
+  window.addEventListener('resize', layoutLabels);
+})();
+</script>
+</body>
+</html>

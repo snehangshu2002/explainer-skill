@@ -1,0 +1,34 @@
+{
+ "title": "Plain words for hard jobs",
+ "takes": [
+  {"take": "T01_question", "lines": [
+   {"id": 1, "text": "How do you write a manual that nobody can misread?",
+    "spoken": "How do you write a manual that nobody can misread?",
+    "hero": "the title, set big", "typed": "MISREAD?", "gap_after": 0.6}
+  ]},
+  {"take": "T02_rules", "lines": [
+   {"id": 2, "text": "Aircraft engineers use Simplified Technical English, called ASD-STE100.",
+    "spoken": "Aircraft engineers use Simplified Technical English, called A S D S T E one hundred.",
+    "hero": "card STE", "typed": "ASD-STE100"},
+   {"id": 3, "text": "Each word has one meaning. Close is a verb, never near.",
+    "spoken": "Each word has one meaning. Close is a verb, never near.",
+    "hero": "card ONE WORD", "typed": "ONE WORD, ONE MEANING"},
+   {"id": 4, "text": "An instruction has 20 words or fewer.",
+    "spoken": "An instruction has twenty words or fewer.",
+    "hero": "card SHORT; counter 20", "typed": "20 WORDS"},
+   {"id": 5, "text": "And every instruction is a command: close the valve.",
+    "spoken": "And every instruction is a command: close the valve.",
+    "hero": "card COMMAND", "typed": "COMMAND"}
+  ]},
+  {"take": "T03_close", "lines": [
+   {"id": 6, "text": "The rules are strict, so the text is clear.",
+    "spoken": "The rules are strict, so the text is clear.",
+    "hero": "pull back: all four rules", "typed": ""}
+  ]}
+ ],
+ "fact_notes": [
+  "ASD-STE100 is owned by ASD; Issue 9, January 2025 (asd-ste100.org).",
+  "Procedural sentence limit 20 words; descriptive 25 (ASD-STE100 Part 1).",
+  "'close' is approved as a verb only; the adjective is 'near' (ASD-STE100 Part 2)."
+ ]
+}

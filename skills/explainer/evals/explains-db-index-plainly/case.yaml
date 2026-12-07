@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: explains-db-index-plainly
+expected_outcome: |
+  A clear explanation of database indexes in short, plain, active sentences, with one consistent term per concept, a concrete example (e.g. the orders table), and the costs (slower writes, storage) as well as the benefits.

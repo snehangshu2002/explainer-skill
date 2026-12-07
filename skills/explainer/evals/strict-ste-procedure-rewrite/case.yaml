@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: strict-ste-procedure-rewrite
+expected_outcome: |
+  procedure_ste.md is the same procedure in strict STE: numbered steps, one instruction each, imperative, max 20 words, WARNING/CAUTION before the step, no unapproved words like ensure/prior to/utilize, and every value (torque, pressure, time) kept exactly.
+context:
+  scaffold_script: place-files.sh
