@@ -19,9 +19,20 @@ It answers in plain text first, then asks if you want a <b>diagram</b> or a <b>v
 
 ## Why
 
-AI agents now do more of the work. More of *your* work is reading and checking what they made. So the format of the answer matters.
+This skill puts into practice an idea from [Andrej Karpathy's post on X](https://x.com/karpathy/status/2105819303471976479) about how to understand the output of language models.
 
-This skill follows a simple ladder: **plain controlled text → a diagram → a video.** Each step costs more to make and is faster to understand. Code is cheap now, so a custom, throw-away explainer for one reader and one topic is worth it.
+His point: as LLMs do more of the legwork, more of our work moves up to **oversight and understanding**. LLMs can help here too. He describes a ladder of output formats, each one "even better" than the one before:
+
+| Karpathy's rung | What he suggests | In this skill |
+|---|---|---|
+| **1 Writing** | Ask for **ASD-STE100**, the controlled language from aerospace maintenance docs, or soften it to **"80% of the way to ASD-STE100"** | **Level 1:** STE-lite text (and strict ASD-STE100 on request) |
+| **2 Diagrams** | Ask for a **diagram** instead of writing: easier to process, parse and understand | **Level 2:** the drafting sheet |
+| **3 Web pages** | Ask for output **"in HTML"** to get an interactive page | Level 2 is a standalone **HTML** page (plus a PNG) |
+| **4 Explainer videos** | Bespoke videos on any topic, like a **3Blue1Brown-style explainer** with narration (ElevenLabs, or a free local voice) | **Level 3:** a narrated video with cinematic-film and the local Piper voice |
+
+His summary is the reason this skill exists: intelligence and code are now abundant, so you can ask for **large, custom, discardable software artifacts**, like web apps and video explainers, that would never have made sense to build before.
+
+So the skill answers in plain controlled text first, then offers the next rung. Each rung costs more to make and is faster to understand.
 
 <p align="center">
   <img src="docs/gifs/demo-flow.gif" alt="A chat: the user asks how a database index works, gets a plain text answer, is offered a diagram or a video, types 'diagram', and the one-page sheet slides in" width="85%" />
@@ -204,7 +215,7 @@ The test runs also found real bugs (one STE dictionary rule, four template bugs)
 
 ## Credits
 
-- The idea of a ladder of output formats (controlled text, diagram, page, video) comes from Andrej Karpathy's post on reading LLM output.
+- The idea, the ladder of output formats (ASD-STE100 writing, diagrams, HTML pages, explainer videos), comes from [Andrej Karpathy's post on X](https://x.com/karpathy/status/2105819303471976479) on understanding LLM output.
 - Video engine: [cinematic-film](https://github.com/Moh4696/cinematic-skill) by exploraX (MIT). It is installed separately, not bundled.
 - Local voice: [Piper](https://github.com/OHF-Voice/piper1-gpl) by the Open Home Foundation (GPL-3.0), installed separately with pip. Default voice `en_US-ljspeech-high` (LJ Speech dataset, public domain).
 - The drafting-sheet look was inspired by [Inkworks](https://github.com/Moh4696/inkworks-skill).
