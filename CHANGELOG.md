@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-07)
+
+- **Piper voice by default:** `tts.py` now uses [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts`, GPL-3.0, installed separately) when it is set up. `tts.py --setup-piper` installs it and downloads the public-domain `en_US-ljspeech-high` voice. Auto mode never downloads a voice by itself.
+- Piper speaks one clip per line with an exact pause between lines, so the film's line splitter never cuts inside a line.
+- New options: `--speed` and `--voice` for Piper, `PIPER_VOICE` and `PIPER_DATA_DIR`.
+
 ## 1.0.0 (2026-12-07)
 
 First release.

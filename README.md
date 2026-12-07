@@ -107,9 +107,17 @@ The video engine is the **cinematic-film** skill: one camera moves over a board 
 
 | Voice | Quality | Cost |
 |---|---|---|
-| Windows (SAPI), macOS `say`, `espeak-ng` | Draft | Free, offline |
-| [Piper](https://github.com/rhasspy/piper) | Good | Free, offline |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) (default) | Good, natural | Free, offline |
+| Windows (SAPI), macOS `say`, `espeak-ng` (fallback) | Draft | Free, offline |
 | [ElevenLabs](https://elevenlabs.io) | Best | Paid, needs `ELEVENLABS_API_KEY` |
+
+Set up the local Piper voice once (installs `piper-tts` and downloads the public-domain `en_US-ljspeech-high` voice, about 110 MB):
+
+```bash
+python skills/explainer/scripts/tts.py --setup-piper
+```
+
+Piper is GPL-3.0. It is installed separately with pip, not bundled. Each Piper voice has its own licence; the default voice is public domain.
 
 ## Install
 
@@ -146,7 +154,7 @@ Start a new agent session afterwards.
 |---|---|
 | Text | Nothing |
 | Diagrams | Python 3.9+, Chrome or Edge (for the PNG), optional `pillow` (crops the PNG) |
-| Videos | The cinematic-film skill, `pip install skia-python numpy pillow`, and ffmpeg. Run `python skills/explainer/scripts/find_film.py --install` to set it up. |
+| Videos | The cinematic-film skill, `pip install skia-python numpy pillow`, and ffmpeg. Run `python skills/explainer/scripts/find_film.py --install` to set it up. For the voice, run `python skills/explainer/scripts/tts.py --setup-piper`. |
 
 ## Use it
 
@@ -173,7 +181,7 @@ skills/explainer/
 ├── scripts/
 │   ├── ste_lint.py             # STE-lite checker (text, Markdown or sheet JSON)
 │   ├── build_sheet.py          # content.json -> HTML + PNG, with validation
-│   ├── tts.py                  # one voice command: SAPI, say, espeak-ng, Piper, ElevenLabs
+│   ├── tts.py                  # one voice command: Piper (default), SAPI, say, espeak-ng, ElevenLabs
 │   └── find_film.py            # finds or installs cinematic-film, runs its setup check
 ├── assets/
 │   ├── sheet/template.html     # the sheet renderer (do not edit per topic)
@@ -198,6 +206,7 @@ The test runs also found real bugs (one STE dictionary rule, four template bugs)
 
 - The idea of a ladder of output formats (controlled text, diagram, page, video) comes from Andrej Karpathy's post on reading LLM output.
 - Video engine: [cinematic-film](https://github.com/Moh4696/cinematic-skill) by exploraX (MIT). It is installed separately, not bundled.
+- Local voice: [Piper](https://github.com/OHF-Voice/piper1-gpl) by the Open Home Foundation (GPL-3.0), installed separately with pip. Default voice `en_US-ljspeech-high` (LJ Speech dataset, public domain).
 - The drafting-sheet look was inspired by [Inkworks](https://github.com/Moh4696/inkworks-skill).
 - ASD-STE100 is a specification of ASD (Aerospace, Security and Defence Industries Association of Europe). This skill is an independent summary for readability, not the official standard and not certified compliance. Get the standard free from [asd-ste100.org](https://www.asd-ste100.org).
 

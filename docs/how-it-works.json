@@ -28,7 +28,7 @@
       { "id": "D", "w": 4, "type": "flow", "vertical": true, "title": "Video pipeline", "tag": "level 3, cinematic-film",
         "steps": [
           { "title": "script.json", "text": "Question, steps, surprise, answer. STE-lite lines." },
-          { "title": "Voice: tts.py", "text": "Free local voice, Piper, or ElevenLabs." },
+          { "title": "Voice: tts.py", "text": "Piper, a free local neural voice, or ElevenLabs." },
           { "title": "scene.py", "text": "Cards, arrows, counters on each spoken word.", "tone": "blue" },
           { "title": "render.py", "text": "Probe stills, then the MP4 with sound." } ] },
       { "id": "E", "w": 4, "type": "annotated", "title": "Level 1 in one example", "tag": "STE-lite",

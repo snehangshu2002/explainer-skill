@@ -88,10 +88,15 @@ By default, run the pipeline straight through: when the user asked for the video
 
 | Engine | Quality | Cost | Use |
 |---|---|---|---|
-| `sapi` (Windows), `say` (macOS), `espeak-ng` (Linux) | Scratch | Free, offline | Timing and drafts (auto default) |
-| `piper` with `PIPER_MODEL=<voice.onnx>` | Good | Free, offline | Final voice without a cloud account |
+| `piper` ([piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)) | Good, natural | Free, offline | **Default** for drafts and final videos once set up |
+| `sapi` (Windows), `say` (macOS), `espeak-ng` (Linux) | Scratch | Free, offline | Fallback when Piper is not set up |
 | `elevenlabs` with `ELEVENLABS_API_KEY` | Best | Paid | Final voice when the user asks for it |
 
+- **Piper setup, once:** `python $EX/scripts/tts.py --setup-piper`. It runs `pip install piper-tts` and downloads the default voice `en_US-ljspeech-high` (about 110 MB) to `~/.cache/explainer/piper-voices` (`PIPER_DATA_DIR` to change). Ask the user before the first setup: it installs a package and downloads a model.
+- After setup, `auto` picks Piper by itself. Auto mode never downloads a voice; only `--setup-piper` or an explicit `--engine piper` does.
+- **Other Piper voices:** `--voice en_US-joe-medium` or `PIPER_VOICE=...`; list them with `python -m piper_tts.download_voices`; hear them at rhasspy.github.io/piper-samples. `--speed 1.1` talks 10% faster.
+- **Voice licences:** the Piper engine is GPL-3.0 and stays a separate pip install. Each voice has its own dataset licence (see the voice's MODEL_CARD and piper1-gpl's `docs/COMMERCIAL_USE.md`). The default `ljspeech` voice is public domain. For a published or commercial video, keep a voice from that list (for example `en_US-joe-medium`, `en_US-kristin-medium`); avoid `lessac`-based voices.
+- `tts.py` makes one Piper clip per line and puts an exact pause between lines, so `split_takes.py` cuts between lines, never inside a line with two sentences.
 - ElevenLabs: `--cmd "python \"$EX/scripts/tts.py\" --engine elevenlabs --in {txt} --out {out}"`. Voice: `--voice <id>` or `ELEVENLABS_VOICE_ID`. The key must come from the environment. Never ask the user to paste a key into chat or a file, and tell them the narration text goes to ElevenLabs.
 - One take per section keeps the delivery even. Do not record line by line.
 - `tts.py --list` shows the engines and the Windows voices found.

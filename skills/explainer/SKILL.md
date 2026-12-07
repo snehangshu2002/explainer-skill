@@ -77,7 +77,7 @@ Read `references/video.md` before you start, then the cinematic-film skill's own
 
 1. `python scripts/find_film.py`. If cinematic-film is missing, ask the user before `--install` (it clones a GitHub repo and installs Python packages).
 2. Start a project with cinematic-film's `new_project.py`. Write `script.json` in the explainer shape (question, steps, surprise, answer) with STE-lite narration, and `scene.py` from its card template. Reuse the diagram's content and colours when a sheet exists.
-3. Follow the pipeline in `references/video.md`. Use `scripts/tts.py` as the voice command: the free local voice for drafts (works on Windows, macOS and Linux), ElevenLabs only when the user asks and has `ELEVENLABS_API_KEY` set.
+3. Follow the pipeline in `references/video.md`. Use `scripts/tts.py` as the voice command. It picks Piper (a free, offline neural voice from github.com/OHF-Voice/piper1-gpl) when it is set up, else the system voice. If `tts.py --list` says Piper is not set up, ask the user once, then run `tts.py --setup-piper`. ElevenLabs only when the user asks and has `ELEVENLABS_API_KEY` set.
 4. Run straight through to the finished MP4: the user's yes is the approval. Stop at the gates (beats and facts, look stills, 30 s draft) only when the user asks to review the steps. Look at the probe stills yourself every time before you render.
 
 ## Rules for every level
@@ -99,7 +99,7 @@ Read `references/video.md` before you start, then the cinematic-film skill's own
 | `references/lessons.md` | Things that broke, and the fixes |
 | `scripts/ste_lint.py` | STE-lite checker for text, Markdown or a sheet's JSON |
 | `scripts/build_sheet.py` | `content.json` to standalone HTML (+ PNG with headless Chrome/Edge), with validation |
-| `scripts/tts.py` | One voice command for cinematic-film: Windows SAPI, macOS say, espeak-ng, Piper, ElevenLabs |
+| `scripts/tts.py` | One voice command for cinematic-film: Piper (default, `--setup-piper`), Windows SAPI, macOS say, espeak-ng, ElevenLabs |
 | `scripts/find_film.py` | Finds or installs cinematic-film and runs its setup check |
 | `assets/sheet/template.html` | The drafting-sheet renderer (CSS + JS); do not edit per topic |
 | `assets/sheet/examples/ste100.json` | Worked example: the ASD-STE100 overview sheet (tree, annotated, tables, limits, timeline) |

@@ -22,3 +22,5 @@ Things that broke while building and testing this skill, and the fixes. Add to t
 - **No `say` or `espeak-ng` on Windows.** cinematic-film's `tts_say.py` takes `--cmd`; `scripts/tts.py` uses the built-in Windows voices (System.Speech) through PowerShell.
 - **`render.py` failed with "studio.png not found"** on a project with no photos. Run `prep_assets.py` first: it also makes the board textures.
 - **`make_beats.py` warned that typed text equals spoken text.** Type only the key term ("20 WORDS"), not the whole spoken line.
+- **Piper with `--sentence-silence` adds the same pause inside a line as between lines**, so a two-sentence line can split in the wrong place. `tts.py` makes one clip per line (short in-line pauses, 0.25 s) and joins them with the full pause.
+- **The `piper-tts` module was renamed** from `piper` to `piper_tts` in 1.9.0. `tts.py` tries both.

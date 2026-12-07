@@ -4,27 +4,39 @@
   python tts.py --in take.txt --out take.wav                       # best free voice on this machine
   python tts.py --in take.txt --out take.wav --engine elevenlabs   # needs ELEVENLABS_API_KEY
   python tts.py --list                                             # show the engines and voices found
+  python tts.py --setup-piper                                      # pip install piper-tts + download the default voice
 
 Engines, in the order `auto` tries them:
+  piper       Piper (github.com/OHF-Voice/piper1-gpl), a local neural voice. Free, offline, natural.
+              Used when `piper-tts` is installed and the voice is downloaded (run --setup-piper once).
+              Voice: --voice or PIPER_VOICE (default en_US-ljspeech-high, public domain); a name from
+              `python -m piper_tts.download_voices` or a path to a .onnx file. Voices live in
+              PIPER_DATA_DIR (default ~/.cache/explainer/piper-voices). --speed 1.1 talks 10% faster.
   sapi        Windows built-in voices (System.Speech). Free, offline. Scratch quality.
   say         macOS built-in. Free, offline.
   espeak-ng   Linux/any. Free, offline, robotic.
-  piper       Local neural voice if `piper` is on PATH and PIPER_MODEL points to a .onnx voice.
   elevenlabs  Cloud, best quality. Only when asked: --engine elevenlabs. Key from ELEVENLABS_API_KEY,
               voice from --voice or ELEVENLABS_VOICE_ID. Sends the narration text to ElevenLabs.
 
 Use with cinematic-film (from the film's skill folder):
   python scripts/tts_say.py --project my-film --cmd "python <explainer>/scripts/tts.py --in {txt} --out {out}"
-Stdlib only (ffmpeg needed for elevenlabs, to convert mp3 to wav).
+Stdlib only. Piper is GPL-3.0 and is installed separately with pip; this script only runs it.
+ffmpeg is needed for elevenlabs (mp3 to wav) and say.
 """
 import argparse
+import importlib.util
 import json
 import os
+import pathlib
 import shutil
 import subprocess
 import sys
 import tempfile
 import urllib.request
+import wave
+
+PIPER_DEFAULT_VOICE = "en_US-ljspeech-high"     # public domain dataset: safe for published videos
+PIPER_DIR = pathlib.Path(os.environ.get("PIPER_DATA_DIR", pathlib.Path.home() / ".cache" / "explainer" / "piper-voices"))
 
 PS_SAPI = r"""
 Add-Type -AssemblyName System.Speech
@@ -81,15 +93,76 @@ def espeak(a):
     run(["espeak-ng", "-m", "-w", a.out] + (["-v", a.voice] if a.voice else []) + (["-s", str(a.rate)] if a.rate else []) + [ssml])
 
 
+def piper_module():
+    """piper-tts >= 1.9 is `piper_tts`; older releases were `piper`."""
+    for mod in ("piper_tts", "piper"):
+        try:
+            if importlib.util.find_spec(mod) and importlib.util.find_spec(mod + ".__main__"):
+                return mod
+        except (ImportError, ValueError):
+            pass
+    return None
+
+
+def piper_voice(a):
+    v = a.voice or os.environ.get("PIPER_VOICE") or os.environ.get("PIPER_MODEL") or PIPER_DEFAULT_VOICE
+    p = pathlib.Path(v)
+    if p.suffix == ".onnx":
+        return str(p), p.exists()
+    return v, (PIPER_DIR / f"{v}.onnx").exists()
+
+
+def piper_download(mod, voice):
+    PIPER_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"piper: downloading voice {voice} to {PIPER_DIR} (about 60-120 MB, once)")
+    run([sys.executable, "-m", f"{mod}.download_voices", "--data-dir", str(PIPER_DIR), voice])
+
+
 def piper(a):
-    model = os.environ.get("PIPER_MODEL")
-    if not model:
-        sys.exit("piper: set PIPER_MODEL to a voice .onnx file")
-    text = "\n".join(paragraphs(a.inp))
-    r = subprocess.run(["piper", "-m", model, "-f", a.out, "--sentence_silence", str(a.pause / 1000)], input=text,
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        sys.exit("piper failed:\n" + r.stderr[-1500:])
+    mod = piper_module()
+    if not mod:
+        sys.exit("piper: not installed. Run: python tts.py --setup-piper   (or: pip install piper-tts)")
+    voice, have = piper_voice(a)
+    if not have:
+        if voice.endswith(".onnx"):
+            sys.exit(f"piper: voice file not found: {voice}")
+        piper_download(mod, voice)
+    # One clip per line, then an exact pause between lines. A pause inside a line stays short,
+    # so cinematic-film's split_takes.py cuts only between lines.
+    cmd = [sys.executable, "-m", mod, "--data-dir", str(PIPER_DIR), "-m", voice, "--sentence-silence", "0.25"]
+    if a.speed:
+        cmd += ["--length-scale", f"{1 / a.speed:.3f}"]
+    with tempfile.TemporaryDirectory() as t:
+        clips = []
+        for i, para in enumerate(paragraphs(a.inp)):
+            txt = os.path.join(t, f"{i}.txt")
+            open(txt, "w", encoding="utf-8").write(para + "\n")
+            wav = os.path.join(t, f"{i}.wav")
+            run(cmd + ["--input-file", txt, "-f", wav])
+            clips.append(wav)
+        with wave.open(clips[0], "rb") as w0:
+            params = w0.getparams()
+        gap = b"\x00" * (int(params.framerate * a.pause / 1000) * params.sampwidth * params.nchannels)
+        with wave.open(a.out, "wb") as out:
+            out.setparams(params)
+            for i, c in enumerate(clips):
+                if i:
+                    out.writeframes(gap)
+                with wave.open(c, "rb") as w:
+                    out.writeframes(w.readframes(w.getnframes()))
+
+
+def setup_piper(a):
+    if not piper_module():
+        print("installing piper-tts (GPL-3.0, github.com/OHF-Voice/piper1-gpl) ...")
+        run([sys.executable, "-m", "pip", "install", "piper-tts"])
+    mod = piper_module()
+    if not mod:
+        sys.exit("piper-tts did not install; see the pip output above")
+    voice, have = piper_voice(a)
+    if not have:
+        piper_download(mod, voice)
+    print(f"piper ready: voice {voice} in {PIPER_DIR}")
 
 
 def elevenlabs(a):
@@ -118,14 +191,15 @@ def elevenlabs(a):
 ENGINES = {"sapi": sapi, "say": say, "espeak-ng": espeak, "piper": piper, "elevenlabs": elevenlabs}
 
 
-def available():
+def available(a=None):
     found = []
+    # piper first, but only when its voice is already on disk: auto mode never starts a big download
+    if piper_module() and piper_voice(a or argparse.Namespace(voice=None))[1]:
+        found.append("piper")
     if os.name == "nt" and shutil.which("powershell"):
         found.append("sapi")
     if shutil.which("say"):
         found.append("say")
-    if shutil.which("piper") and os.environ.get("PIPER_MODEL"):
-        found.insert(0, "piper")
     if shutil.which("espeak-ng"):
         found.append("espeak-ng")
     return found
@@ -139,21 +213,32 @@ def main():
     ap.add_argument("--voice", help="voice name (sapi/say/espeak) or ElevenLabs voice id")
     ap.add_argument("--rate", type=int, default=None, help="sapi: -10..10 (0 = normal); say/espeak: words per minute")
     ap.add_argument("--pause", type=int, default=700, help="pause between lines in ms (the take splitter cuts here)")
+    ap.add_argument("--speed", type=float, default=None, help="piper: 1.0 normal, 1.1 = 10%% faster, 0.9 = slower")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--setup-piper", action="store_true", help="pip install piper-tts and download the voice")
     a = ap.parse_args()
+    if a.setup_piper:
+        setup_piper(a)
+        return
     if a.list:
-        print("local engines found:", ", ".join(available()) or "none")
+        av = available(a)
+        print("local engines found:", ", ".join(av) or "none")
+        mod = piper_module()
+        voice, have = piper_voice(a)
+        print("piper:", f"installed ({mod}), voice {voice} {'ready' if have else 'not downloaded: run --setup-piper'}"
+              if mod else "not installed: run --setup-piper")
         print("elevenlabs:", "key set" if os.environ.get("ELEVENLABS_API_KEY") else "no ELEVENLABS_API_KEY")
-        if "sapi" in available():
+        if "sapi" in av:
             print(run(["powershell", "-NoProfile", "-NonInteractive", "-Command", PS_LIST]))
         return
     if not a.inp or not a.out:
         ap.error("--in and --out are required")
     eng = a.engine
     if eng == "auto":
-        av = available()
+        av = available(a)
         if not av:
-            sys.exit("no local TTS found: on Linux install espeak-ng, or use --engine elevenlabs with a key")
+            sys.exit("no local TTS found: run --setup-piper (free neural voice), install espeak-ng, "
+                     "or use --engine elevenlabs with a key")
         eng = av[0]
     ENGINES[eng](a)
     if not os.path.exists(a.out) or os.path.getsize(a.out) < 1000:
