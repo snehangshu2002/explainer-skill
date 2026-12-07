@@ -76,7 +76,7 @@ Keep the look: white paper, ink, blue = approved / explanation, red = wrong / ri
 Read `references/video.md` before you start, then the cinematic-film skill's own `SKILL.md` for the engine.
 
 1. `python scripts/find_film.py`. If cinematic-film is missing, ask the user before `--install` (it clones a GitHub repo and installs Python packages).
-2. Start a project with cinematic-film's `new_project.py`. Write `script.json` in the explainer shape (question, steps, surprise, answer) with STE-lite narration, and `scene.py` from its card template. Reuse the diagram's content and colours when a sheet exists.
+2. Start a project with cinematic-film's `new_project.py`. Choose the story shape, spatial board layout, look (`blueprint`, `paper`, `night`, `wall`, `slate`, `studio`, `charcoal`), and visual items to fit the topic (see `references/video.md` — never default to one fixed card-row template). Write `script.json` with STE-lite narration, and build a custom `scene.py` for that structure. Reuse the diagram's content and colours when a sheet exists.
 3. Follow the pipeline in `references/video.md`. Use `scripts/tts.py` as the voice command. It picks Piper (a free, offline neural voice from github.com/OHF-Voice/piper1-gpl) when it is set up, else the system voice. If `tts.py --list` says Piper is not set up, ask the user once, then run `tts.py --setup-piper`. ElevenLabs only when the user asks and has `ELEVENLABS_API_KEY` set.
 4. Run straight through to the finished MP4: the user's yes is the approval. Stop at the gates (beats and facts, look stills, 30 s draft) only when the user asks to review the steps. Look at the probe stills yourself every time before you render.
 

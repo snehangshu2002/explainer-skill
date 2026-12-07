@@ -23,16 +23,48 @@ Needs Python 3.9+, `skia-python numpy pillow` (scipy optional) and ffmpeg. `chec
 
 Use `python` on Windows where the film docs say `python3`.
 
-## 2. The explainer film shape
+## 2. Choose the structure from the content
 
-Use cinematic-film's **Explainer** shape (its `references/story.md`):
+**Never force every video into the same template.** Do not default to `studio` + a horizontal row of `Card`s + `Question -> Steps -> Surprise -> Close`. Before writing `script.json` or `scene.py`, design four things to fit the subject:
 
-1. **The question** (1 line), the way a curious person asks it.
-2. **Steps** (one card each), in the order things happen. Arrows draw on between them.
-3. **The surprise:** the counter-intuitive fact (often a number: use a `Counter`).
-4. **Close:** the answer to the question in one sentence, while the camera pulls back to the whole board.
+### A. Pick the story shape
+Match the narrative arc to what the topic actually is (see `cinematic-film`'s `references/story.md` for details):
 
-Length: 20 to 40 s for one idea (5 to 9 lines), 60 to 90 s for a topic (150 to 230 words). Look: `studio` (light, cards) by default; `blueprint` for engineering and science; `paper` for gentle topics; `night` for tech.
+| Content type | Story shape | When to use |
+|---|---|---|
+| **Process / Mechanism** | Question -> Steps in causal order -> Bottleneck or surprise -> Answer | How a protocol, algorithm, engine, or workflow runs |
+| **Comparison / Myth vs Reality** | Common misconception (or problem) -> Side-by-side contrast -> Turning point / rule -> Verdict | `merge` vs `rebase`, old vs new, before vs after, good vs bad |
+| **System / Architecture** | Whole-system problem -> Zoom into parts & connections -> Key trade-off -> Full-system pull-back | Codebases, network layers, databases, hardware anatomy |
+| **History / Origin / Incident** | Cold open (defining moment) -> Bridge back -> Chronological beats -> Turn -> Modern payoff | How a standard/tool evolved, postmortems, case studies |
+| **Concept / Paradox / Rule** | Surprising claim or counter-intuitive number -> Concrete example -> Why it happens -> Takeaway | Math/CS ideas, limits, laws, design principles |
+
+### B. Pick the spatial board layout
+Do **not** lay everything out as a flat horizontal row of `Card`s unless the topic is strictly a short linear sequence. Choose the geometry that makes the structure visible at a glance:
+
+- **Hub-and-spoke / radial map:** Central concept (`BigText` or `Card`) with surrounding clusters connected by `StringLine` or `Route` (architectures, ecosystems, multi-part concepts).
+- **Split / two-column arena:** Left vs Right (`Wrong` vs `Right`, `Before` vs `After`, `A` vs `B`) using contrasting accents (`RED` vs `BLUE`), `Stamp`, `PenMark("strike")`, and `PenMark("underline")`.
+- **Layered stack / vertical hierarchy:** Top-to-bottom or bottom-to-top tiers with vertical connectors (protocol stacks, abstraction layers, memory hierarchies).
+- **Winding timeline:** Years as `BigText`, `PaperDoc` recreations, `Print`s, or `Ledger`s along a curved `Route` or `StringLine` (history, evolution, releases).
+- **Map-centered:** `GeoMap` + `RegionFill` + `MapPin` / `XMarker` + `Route` when geography, scale, or distribution matters.
+- **Evidence / investigation board:** `Print`, `PaperDoc`, `Stamp`, `StringLine`, `Holes`, `Chalk` for real-world incidents, audits, or document breakdowns.
+- **Stepped flow (horizontal or zig-zag):** `Card`s joined by `Route` arrows — use only when the content is genuinely sequential steps.
+- **Custom `Item` subclass:** When a topic has a signature visual (a tree, wave, bar chart, packet layout, or state machine), subclass `Item` or `Cached` in `scene.py` instead of cramming everything into `Card` text.
+
+### C. Pick the look (`Film(look=...)`)
+Choose the board and finish for the mood of the topic — do not default to `studio`:
+
+- `blueprint`: engineering, protocols, systems, architecture, math.
+- `paper`: gentle, editorial, language, writing, everyday concepts.
+- `night`: tech, space, performance, security, trailers.
+- `wall` or `slate`: history, postmortems, investigations, business/policy.
+- `charcoal`: photo-led or high-contrast visual topics.
+- `studio`: clean product or modern explainers.
+
+### D. Vary the opening, items, and camera
+- **Opening hook:** Do not always open with `BigText` + `PenMark("underline")`. Open on a rolling `Counter`, a `PaperDoc` quote, a `Stamp` slam, a `MapPin` zoom-out, or a cold-open `Print` when it fits the hook.
+- **Camera motion:** Whip-pan between clusters, push in on `PenMark` / `Stamp` hits, and pull back to reveal connections. Do not copy-paste the same `for x in XS` camera loop across different topics.
+
+Length: 20 to 40 s for one focused idea (5 to 9 lines), 60 to 90 s for a full topic (150 to 230 words).
 
 ## 3. Narration in STE-lite
 
@@ -47,16 +79,17 @@ Narration is the strongest place for STE-lite, because a listener cannot re-read
 
 ## 4. From a diagram sheet to a film
 
-If a sheet exists for the topic (`content.json`), reuse it:
+If a sheet exists for the topic (`content.json`), reuse its facts and map its panels to the chosen spatial layout (not a rigid card row):
 
 | Sheet panel | Film item |
 |---|---|
-| tree, flow | A row of `Card`s joined by `Route` arrows, one card per branch or step |
-| annotated | A `Card` with the sentence, then `PenMark("underline")` on each marked phrase, timed with `doc.W(line, "word")` |
-| limits | A `Counter` rolling up to each limit |
-| table (allowed vs not) | Two cards side by side; `Stamp("NOT APPROVED")` on the wrong one |
-| timeline | `BigText` years along a `Route` |
-| titleblock | The final pull-back plus the source in the last card |
+| tree | Hub-and-spoke or vertical hierarchy of `Card`s joined by `StringLine` or `Route` |
+| flow | Stepped or zig-zag `Card`s (or custom `Item` nodes) joined by `Route` arrows |
+| annotated | A `PaperDoc` or `Card` with the sentence/code, then `PenMark("underline")` / `PenMark("ellipse")` on each marked phrase, timed with `doc.W(line, "word")` |
+| limits | A `Counter` rolling up to each limit, or `DotField` / `Chalk` for scale |
+| table (allowed vs not) | Split two-column arena; `Stamp("NOT APPROVED")` or `PenMark("strike")` on the wrong side |
+| timeline | `BigText` years along a winding `Route` with `Print` or `PaperDoc` milestones |
+| titleblock | The final pull-back plus the source in the closing view |
 
 Keep the sheet's colour meanings: blue = approved / explanation, red = wrong / risk (`(42, 93, 176)` and `(200, 50, 43)`).
 
@@ -66,7 +99,7 @@ Keep the sheet's colour meanings: blue = approved / explanation, red = wrong / r
 
 ```bash
 python $FILM/scripts/new_project.py P --title "Plain words for hard jobs"
-# write P/script.json (narration) and P/scene.py (start from P/scene.py, the card template)
+# write P/script.json (narration) and P/scene.py (custom layout, look, and items for this topic — keep only build_film(doc) from the starter)
 python $FILM/scripts/make_beats.py --project P            # GATE 1: user approves beats.md and the facts
 python $FILM/scripts/tts_say.py --project P --cmd "python \"$EX/scripts/tts.py\" --in {txt} --out {out}"
 python $FILM/scripts/split_takes.py --project P           # listen to any flagged line
